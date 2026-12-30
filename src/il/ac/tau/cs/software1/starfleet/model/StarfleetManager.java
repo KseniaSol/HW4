@@ -188,8 +188,43 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> officerPopularity = new HashMap<>();
+    	
+		if (fleet == null) {
+        	return new ArrayList<>();
+    	}
+
+    	for (Spaceship ship : fleet) {
+        	if (ship == null || ship.getCrewMembers() == null) {
+            	continue;
+        	}
+        	for (CrewMember member : ship.getCrewMembers()) {
+            	if (member instanceof Officer) {
+                	Officer officer = (Officer) member;
+                	OfficerRank rank = officer.getRank();
+                	if (rank != null) {
+                    	officerPopularity.put(rank, officerPopularity.getOrDefault(rank, 0) + 1);
+                	}
+            	}
+        	}
+    	}
+
+    	List<Map.Entry<OfficerRank, Integer>> sortedRanks = new ArrayList<>(officerPopularity.entrySet());
+
+    	Collections.sort(sortedRanks, new Comparator<Map.Entry<OfficerRank, Integer>>() {
+        	@Override
+        	public int compare(Map.Entry<OfficerRank, Integer> e1, Map.Entry<OfficerRank, Integer> e2) {
+            	int countCompare = Integer.compare(e1.getValue(), e2.getValue());
+            	if (countCompare != 0) {
+                	return countCompare;
+            	}
+            	return e1.getKey().compareTo(e2.getKey());
+        		}
+    		});
+
+    	return sortedRanks;
+		}
+
 	}
 
-}
+
