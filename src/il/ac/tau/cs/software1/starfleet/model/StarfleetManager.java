@@ -153,9 +153,32 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
+		Map<Officer, Spaceship> highestOfficers = new HashMap<>();
 
+		if (fleet == null) {
+        		return highestOfficers;
+    			}
+
+		for (Spaceship ship : fleet){
+			Set<? extends CrewMember> crew = ship.getCrewMembers();
+			if (crew == null || crew.isEmpty()) {
+            	continue;
+        	}
+        	Officer highestOfficer = null;
+        	for (CrewMember member : crew) {
+            	if (member instanceof Officer) {
+                	Officer officer = (Officer) member;
+                	if (highestOfficer == null || officer.getRank().compareTo(highestOfficer.getRank()) > 0) {
+                    	highestOfficer = officer;
+                	}
+            	}
+        	}
+
+        	if (highestOfficer != null) {
+            	highestOfficers.put(highestOfficer, ship);
+        	}
+		}
+		return highestOfficers;
 	}
 
 	/*
