@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -61,9 +62,18 @@ public class StarfleetManager {
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		Map<String, Integer> count = new HashMap<>();
 
+		for (Spaceship ship : fleet){
+			String className = ship.getClass().getSimpleName();
+			if (count.containsKey(className)){
+				count.put(className, count.get(className) + 1);
+			} 
+			else {
+    			count.put(className, 1);
+			} 
+		}
+		return count;
 	}
 
 
